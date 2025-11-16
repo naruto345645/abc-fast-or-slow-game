@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>ABC Fast or Slow — Multiplayer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section id="join">
+      <h1>Join a Game</h1>
+      <input id="name" placeholder="Your name" />
+      <div>
+        <input id="roomCode" placeholder="Room code (or leave empty to create)" />
+      </div>
+      <button id="joinBtn">Create / Join</button>
+      <p id="error"></p>
+    </section>
+
+    <section id="lobby" style="display:none;">
+      <h2>Lobby <span id="code"></span></h2>
+      <ul id="players"></ul>
+      <div id="hostPanel" style="display:none;">
+        <h3>Start round</h3>
+        <input id="letter" placeholder="Letter (A-Z)" />
+        <input id="categories" placeholder="Categories (comma-separated)" value="Name,Place,Animal,Thing" />
+        <input id="seconds" type="number" placeholder="Seconds" value="60" />
+        <button id="startRound">Start Round</button>
+      </div>
+    </section>
+
+    <section id="round" style="display:none;">
+      <h2>Round</h2>
+      <p>Letter: <span id="roundLetter"></span></p>
+      <p>Categories: <span id="roundCats"></span></p>
+      <div id="answers"></div>
+      <button id="submit">Submit Answers</button>
+    </section>
+
+    <section id="results" style="display:none;">
+      <h2>Results</h2>
+      <div id="submissions"></div>
+      <button id="endRound">End Round (Host)</button>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
